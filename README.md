@@ -4,7 +4,7 @@
 
 A first-person detective investigation game built with Unity 6. Search a locked house, question three people, connect the evidence and prove what really happened.
 
-**[Play the free Windows demo on itch.io](https://alifg2005.itch.io/the-art-of-deduction)**
+**[Play the free Windows demo on itch.io](https://ali-stacktrace.itch.io/the-art-of-deduction)**
 
 ## The story
 
