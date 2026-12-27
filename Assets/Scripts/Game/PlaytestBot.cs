@@ -256,6 +256,7 @@ namespace ArtOfDeduction
         {
             string before = TextOf(cls)?.text;
             bool wasArabic = Loc.IsArabic;
+            string saved = SavedText(), progress = Progress();
             yield return Click(button);
             yield return Wait(0.3f);
             string after = TextOf(cls)?.text;
@@ -266,6 +267,17 @@ namespace ArtOfDeduction
             yield return Click(button);
             yield return Wait(0.3f);
             Check(where + ": the language changes back", Loc.IsArabic == wasArabic && TextOf(cls)?.text == before);
+            Check(where + ": progress and save file are untouched by the language", SavedText() == saved && Progress() == progress, saved.Length == 0 ? "no save file yet" : saved.Length + " characters in the save");
+        }
+
+        static string SavedText() => File.Exists(SaveSystem.FilePath) ? File.ReadAllText(SaveSystem.FilePath) : "";
+
+        /// <summary>Everything the save would hold, apart from the running clock.</summary>
+        static string Progress()
+        {
+            if (GM == null) return "";
+            var d = GM.State.Data;
+            return string.Join(",", d.evidence) + "|" + string.Join(",", d.deductions) + "|" + string.Join(",", d.contradictions) + "|" + string.Join(",", d.statements) + "|" + string.Join(",", d.askedQuestions) + "|" + string.Join(",", d.flags) + "|" + d.ending;
         }
 
         // ---- game helpers
@@ -533,6 +545,9 @@ namespace ArtOfDeduction
             yield return Wait(1.5f);
             Check("save file exists", SaveSystem.Exists);
             yield return Picture("menu_with_continue");
+            yield return Click("menu-settings");
+            yield return SwitchLanguage("menu with a saved game", "language-up", "game-title");
+            yield return Click("settings-done");
             yield return Click("menu-continue");
             for (float t = 0; t < 12f && GM == null; t += Time.unscaledDeltaTime) yield return null;
             yield return WaitMode(GameMode.Explore, 6f);
