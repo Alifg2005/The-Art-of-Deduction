@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7aa6dfc3b138c8488b08ace38d5aab5, type: 3}
+  m_Name: Evidence_watch
+  m_EditorClassIdentifier: Assembly-CSharp::ArtOfDeduction.EvidenceData
+  id: watch
+  displayName: Stopped pocket watch
+  caseId: case_001
+  foundAt: Study floor, near the desk
+  description: Edward Blackwood's watch, with its glass broken.
+  inspectionText: It fell hard enough to crack the crystal and stop the movement.
+  details:
+  - label: The hands
+    text: They stopped at two minutes past ten.
+  - label: The mainspring
+    text: Still tightly wound. The watch did not run down. The blow stopped it.
+  - label: The case
+    text: 'Engraved inside: E.B., set daily. A man who trusted his own time.'
+  thumbnail: {fileID: 2800000, guid: d736faeb47a79d04a84a5986e3b05ba9, type: 3}
+  inspectionModel: {fileID: 919132149155446097, guid: cde1ca13575e2704fba7ad2b33489667, type: 3}
+  inspectionRotation: {x: 90, y: 0, z: 180}

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7aa6dfc3b138c8488b08ace38d5aab5, type: 3}
+  m_Name: Evidence_letter
+  m_EditorClassIdentifier: Assembly-CSharp::ArtOfDeduction.EvidenceData
+  id: letter
+  displayName: Torn letter
+  caseId: case_001
+  foundAt: Study hearth
+  description: The upper half of a letter in Blackwood's hand. Someone tried to burn
+    it.
+  inspectionText: He writes to Elena that Folio 27 has gone from his archive and
+    that only two people hold a key. He meant to settle the matter at ten that night.
+  details:
+  - label: The tear
+    text: Torn across by hand, then thrown at the fire. The lower half is missing.
+  - label: The wording
+    text: He writes of "the man who keeps" his accounts, but gives no name in this
+      half.
+  thumbnail: {fileID: 2800000, guid: b686413db30dab74d9116e117a3a703b, type: 3}
+  inspectionModel: {fileID: 919132149155446097, guid: 12c90f3adcc98f14bbece22155f9fab9, type: 3}
+  inspectionRotation: {x: 90, y: 0, z: 180}

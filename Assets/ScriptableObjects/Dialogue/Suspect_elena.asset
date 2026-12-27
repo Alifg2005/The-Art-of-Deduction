@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be8fc8b94436a7140a8c3c015a0a1e20, type: 3}
+  m_Name: Suspect_elena
+  m_EditorClassIdentifier: Assembly-CSharp::ArtOfDeduction.SuspectData
+  id: elena
+  displayName: Elena Cross
+  role: Blackwood's niece
+  background: Draws machinery for an engineering firm in the city. Quarrelled with
+    her uncle over money a year ago.
+  introduction: 'Another one. Forgive me, it has been a long day of questions.
+
+
+    I
+    am Elena Cross. Edward is my mother''s brother. We quarrelled last winter, and
+    I am afraid that was the end of it. I came because Reed telephoned.'
+  returnGreeting: Have you learned anything? Please say so, even if it is bad.
+  statement: My uncle had not written to me in over a year.
+  questions:
+  - prompt: What did you quarrel about?
+    response: His accounts. I draw machines for a living, and I know when a column
+      of figures has been made to balance. I told him so. He told me Mr. Vale was
+      the only person who had never asked him for anything.
+    requiredEvidence: 
+    notebookLine: Elena distrusted the accounts Vale kept. Blackwood took Vale's
+      side.
+    setsFlag: 
+  - prompt: What do you gain if he is gone?
+    response: The house, I suppose. You may look at my shoes if you want to know
+      how much I need it. I would rather have the argument back.
+    requiredEvidence: 
+    notebookLine: Elena inherits the house. She says she did not want it.
+    setsFlag: 
+  - prompt: Do you know this photograph?
+    response: That will be the yearbook portrait. He is standing by that awful clock.
+      He always checked it against his watch first and made everyone wait while he
+      did it.
+    requiredEvidence: photo
+    notebookLine: Blackwood compared his watch with the study clock before every
+      portrait.
+    setsFlag: 
+  - prompt: Who uses violet ink here?
+    response: Violet? That is copying ink, for telegraph forms. Arthur sends all
+      my uncle's wires. Look at his cuffs. He has never once got it out of them.
+    requiredEvidence: ink
+    notebookLine: Arthur Vale writes his telegrams in violet copying ink.
+    setsFlag: 
+  contradictingEvidence: letter
+  contradictionResponse: 'Where did you find that?
+
+
+    It was on the hearth when
+    I came in. I read it and I lost my nerve. A letter making peace with me, the
+    night he vanishes, and I inherit. I tore it and threw it at the grate.
+
+
+    I
+    remember the rest. "If I am not at breakfast, try the old pump-house below the
+    garden. It is the only other lock his key will open." I should have told you
+    at once.'
+  revelation: Elena tore the letter out of fear. The missing half names the old pump-house,
+    which the second archive key also opens.
+  neutralResponses:
+  - I don't know what you want me to say about that.
+  - That was here before I arrived. I can't help you with it.
+  afterContradiction: The pump-house. Please, whatever you decide, have someone look
+    there tonight.

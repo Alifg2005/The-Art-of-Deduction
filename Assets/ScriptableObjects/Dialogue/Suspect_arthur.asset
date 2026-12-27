@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be8fc8b94436a7140a8c3c015a0a1e20, type: 3}
+  m_Name: Suspect_arthur
+  m_EditorClassIdentifier: Assembly-CSharp::ArtOfDeduction.SuspectData
+  id: arthur
+  displayName: Arthur Vale
+  role: Blackwood's assistant
+  background: Nine years in the house. Keeps the accounts, winds the clocks, sends
+    the telegrams.
+  introduction: 'Arthur Vale. I manage Mr. Blackwood''s affairs. I am only tidying
+    in here. Until tonight I had not been in this room for a month.
+
+
+    I said
+    good night to him at eleven and walked to the telegraph office. They will have
+    told you that already.'
+  returnGreeting: Detective. Is there something else? I do have a great deal to put
+    in order.
+  statement: I had not set foot in the archive for a month. The folios are Mr. Blackwood's
+    own affair.
+  questions:
+  - prompt: When did you last see him?
+    response: At eleven. He was at his desk. I wished him good night through the
+      door as the clock finished striking. Reed was standing there. He will tell
+      you the same.
+    requiredEvidence: 
+    notebookLine: Vale says Blackwood was alive and at his desk at eleven.
+    setsFlag: 
+  - prompt: Where did you go afterwards?
+    response: To the telegraph office. I signed the register at a quarter past eleven
+      and sent wires until one. It is a fifteen minute walk. You are welcome to time
+      it.
+    requiredEvidence: 
+    notebookLine: Vale signed in at the telegraph office at 11:15 and stayed until
+      one.
+    setsFlag: 
+  - prompt: Where is Folio 27?
+    response: Twenty-seven? I couldn't say. Mr. Blackwood was not as careful as he
+      believed. I expect it will turn up in a drawer.
+    requiredEvidence: record
+    notebookLine: Vale claims Blackwood must have mislaid Folio 27.
+    setsFlag: 
+  - prompt: Who winds the study clock?
+    response: 'I do. Every Sunday. It is a delicate movement, and nobody else has
+      the key to the case.
+
+
+      Why do you ask?'
+    requiredEvidence: photo
+    notebookLine: Vale is the only one with a key to the study clock.
+    setsFlag: 
+  contradictingEvidence: ink
+  contradictionResponse: 'Ink is ink. Anyone might...
+
+
+    He looks down at his
+    right thumb, and closes his hand over it.
+
+
+    Very well. I took the folio out
+    on the twelfth. A buyer wanted to read it. I meant to put it back before he noticed.
+    That is a matter for my employer, detective, and it proves nothing about last
+    night.'
+  revelation: Vale admits he took Folio 27 on the twelfth, for a buyer. He lied about
+    the archive.
+  neutralResponses:
+  - And what is that supposed to tell me?
+  - I am sure it is very interesting. It has nothing to do with me.
+  - You are guessing, detective.
+  afterContradiction: I have told you about the folio. I left at eleven. That has
+    not changed.

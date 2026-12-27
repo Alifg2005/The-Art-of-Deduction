@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6cb17ed45ed62a43a854cae7e58962e, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::ArtOfDeduction.AudioLibrary
+  effects:
+  - id: 0
+    clip: {fileID: 8300000, guid: dd4dc9504d7e27e4e8f0097f2e5ddb38, type: 3}
+    volume: 0.8
+  - id: 1
+    clip: {fileID: 8300000, guid: e2dfd84104a5bfb458c0c6e35c6f3d30, type: 3}
+    volume: 0.7
+  - id: 2
+    clip: {fileID: 8300000, guid: 7b54233f434dffe4ebd2625ca4b4745e, type: 3}
+    volume: 0.9
+  - id: 3
+    clip: {fileID: 8300000, guid: df3517fcaef1f464b95b3a159bc314a6, type: 3}
+    volume: 0.8
+  - id: 4
+    clip: {fileID: 8300000, guid: ece51d4d0014714409b50ea61ec9446c, type: 3}
+    volume: 0.45
+  - id: 5
+    clip: {fileID: 8300000, guid: dbcad078bd870f1458d254ad20b9305c, type: 3}
+    volume: 0.9
+  - id: 6
+    clip: {fileID: 8300000, guid: a710a5b853d2b6349ac514a62c9e6981, type: 3}
+    volume: 0.8
+  - id: 7
+    clip: {fileID: 8300000, guid: d11728b0b3f46094189cfc7b3b0ada70, type: 3}
+    volume: 0.9
+  - id: 8
+    clip: {fileID: 8300000, guid: 3c68904662c416f47bf43fe7e5f48f48, type: 3}
+    volume: 0.8
+  - id: 9
+    clip: {fileID: 8300000, guid: eac0357871ac8b641b30762b5d1070a6, type: 3}
+    volume: 0.8
+  - id: 10
+    clip: {fileID: 8300000, guid: 81890182960b4d547b65e4d7ec3ca566, type: 3}
+    volume: 0.8
+  - id: 11
+    clip: {fileID: 8300000, guid: 2545cc57e69d22547b32d3393aa7ac1d, type: 3}
+    volume: 0.8
+  - id: 12
+    clip: {fileID: 8300000, guid: d5db6a3b7c486fd419108c88647540bf, type: 3}
+    volume: 0.8
+  footsteps:
+  - {fileID: 8300000, guid: 3afa9039d638d1b4c94dcf1016021924, type: 3}
+  - {fileID: 8300000, guid: 7465340f2ac95e1478b4412a62675847, type: 3}
+  - {fileID: 8300000, guid: 6a465ca2c9e7f9f40ab18af0f0e4b057, type: 3}
+  - {fileID: 8300000, guid: 23a83496919a4ac448bb95d169c4c7a1, type: 3}
+  music: {fileID: 8300000, guid: 0973db6a8eb736e4cb80f981620ea3c2, type: 3}
+  rain: {fileID: 8300000, guid: a6cbd683429c02548be4b7eb727f7e5e, type: 3}
+  room: {fileID: 8300000, guid: 106a0ee40f7b92248972921944e2d1da, type: 3}

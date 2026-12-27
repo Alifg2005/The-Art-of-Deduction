@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ccc34d345bd3424399a263a81a6bb33, type: 3}
+  m_Name: Case_001
+  m_EditorClassIdentifier: Assembly-CSharp::ArtOfDeduction.CaseDatabase
+  caseId: case_001
+  caseTitle: The Missing Hour
+  evidence:
+  - {fileID: 11400000, guid: 983cedda12cba93468f5fc697fc5cdf8, type: 2}
+  - {fileID: 11400000, guid: 8ebace036867eb04d8b8ccc2d0b7fe53, type: 2}
+  - {fileID: 11400000, guid: 21d2b69e4c9683e4a84b935511365359, type: 2}
+  - {fileID: 11400000, guid: 89046716173ab404e883ddcc486a81ad, type: 2}
+  - {fileID: 11400000, guid: 02f9ada112a01c241b4f38aaf02238ab, type: 2}
+  - {fileID: 11400000, guid: c5db3bd28db37244cbfdd382a8c5664c, type: 2}
+  - {fileID: 11400000, guid: 734468cd35218db4aa82ed7bac9a52bf, type: 2}
+  - {fileID: 11400000, guid: df395ef8cad1ad744b3d50a7a0f28663, type: 2}
+  deductions:
+  - {fileID: 11400000, guid: 3932864b49ebe7e49b6c7a62b77076bd, type: 2}
+  - {fileID: 11400000, guid: e4287780801e63f4f803ca53e5d05992, type: 2}
+  - {fileID: 11400000, guid: a2ba13e6a9c555b4787ed558c87865d1, type: 2}
+  suspects:
+  - {fileID: 11400000, guid: 9cefd7ed606c2a941a60a9732f89b883, type: 2}
+  - {fileID: 11400000, guid: 10b8c67b5693de0489b51541006c6784, type: 2}
+  - {fileID: 11400000, guid: 1387e08372a039d42b41546f54d9cc34, type: 2}
+  nearMisses:
+  - first: photo
+    second: statement
+    text: Close. The photograph shows the clock was right at nine. What shows it
+      was wrong an hour later?
+  - first: record
+    second: ink
+    text: The same violet ink is on both. That tells you whose hand to look for,
+      not what Blackwood knew. Ask who writes in violet.
+  - first: cup
+    second: latch
+    text: An intruder does not pour coffee first. Both suggest there was no intruder,
+      but neither tells you when it happened.
+  - first: letter
+    second: watch
+    text: Ten o'clock, twice. Interesting. But what was the appointment about?
+  - first: letter
+    second: ink
+    text: The letter speaks of a theft. Find the record of what was taken.
+  - first: latch
+    second: statement
+    text: Reed heard no glass and no struggle. True, but silence proves little.
+  - first: cup
+    second: statement
+    text: The statement never mentions coffee. Someone should be asked who carried
+      it in.
+  - first: cup
+    second: watch
+    text: He was drugged, and his watch was broken. In what order, and when? You
+      need another witness to the time.
+  evidenceNeededForConclusion: 6
+  explanations:
+  - id: intruder
+    text: An intruder forced the study window after eleven and carried him off.
+    whyNot: The window was scored from the inside, and the sill was dry on a night
+      of rain. Nobody came in that way.
+  - id: staged
+    text: Blackwood staged his own disappearance and left by the window.
+    whyNot: He drugged his own coffee and smashed the watch he trusted? He had arranged
+      to confront a thief, not to run.
+  - id: clock
+    text: The study clock was moved forward an hour. He was drugged and taken at
+      ten, while the house believed it was eleven.
+    whyNot: 
+  - id: eleven
+    text: He was taken just after eleven, once the caretaker had gone to bed.
+    whyNot: His watch was smashed at 10:02. Whatever happened had already happened
+      an hour before that.
+  correctExplanation: clock
+  culprits:
+  - id: arthur
+    text: Arthur Vale
+    whyNot: 
+  - id: elena
+    text: Elena Cross
+    whyNot: Elena tore a letter out of fear. She was in the city that night, and
+      she has no key to the archive or the clock.
+  - id: thomas
+    text: Thomas Reed
+    whyNot: Reed only repeated what the clock told him. He was the person the trick
+      was meant for.
+  - id: stranger
+    text: An unknown intruder
+    whyNot: Nobody entered from outside. Whoever did this had keys, a tray of coffee,
+      and time alone in the study.
+  - id: edward
+    text: Edward Blackwood himself
+    whyNot: Blackwood had an appointment with a thief. He was the victim of it.
+  correctCulprit: arthur
+  proofSlots:
+  - id: time
+    question: What proves the hour was false?
+    accepted:
+    - watch
+    - photo
+    whyNot: The exhibit you chose for the false hour says nothing certain about the
+      time. You need something that kept better time than the study clock.
+  - id: hand
+    question: What ties this person to the theft?
+    accepted:
+    - ink
+    whyNot: The exhibit you chose does not put anyone's hand on the missing folio.
+      A name blotted out is not a name.
+  - id: inside
+    question: What proves it was done from inside?
+    accepted:
+    - latch
+    - cup
+    whyNot: The exhibit you chose does not rule out a stranger. Look for something
+      only a person already in the house could have done.

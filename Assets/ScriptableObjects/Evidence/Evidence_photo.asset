@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7aa6dfc3b138c8488b08ace38d5aab5, type: 3}
+  m_Name: Evidence_photo
+  m_EditorClassIdentifier: Assembly-CSharp::ArtOfDeduction.EvidenceData
+  id: photo
+  displayName: Photograph of the study
+  caseId: case_001
+  foundAt: Archive cabinet drawer
+  description: Blackwood beside the study clock, taken on the night he disappeared.
+  inspectionText: He had the portrait made for the society's yearbook. The print
+    was put away in the archive the same evening.
+  details:
+  - label: The clock
+    text: The study clock shows nine exactly.
+  - label: The back
+    text: 'In pencil: "14 November. Exposed at nine by Mr. Blackwood''s own watch."
+      So at nine, watch and clock agreed.'
+  thumbnail: {fileID: 2800000, guid: b537731b99e97fc409a238a94edc7482, type: 3}
+  inspectionModel: {fileID: 919132149155446097, guid: 3f133878284bcc041b3bd54287bd96dc, type: 3}
+  inspectionRotation: {x: 90, y: 0, z: 180}

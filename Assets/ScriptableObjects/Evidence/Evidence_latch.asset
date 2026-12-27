@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7aa6dfc3b138c8488b08ace38d5aab5, type: 3}
+  m_Name: Evidence_latch
+  m_EditorClassIdentifier: Assembly-CSharp::ArtOfDeduction.EvidenceData
+  id: latch
+  displayName: Damaged window latch
+  caseId: case_001
+  foundAt: Study window
+  description: The brass latch the police believe an intruder forced.
+  inspectionText: The catch has snapped and the plate is badly scored.
+  details:
+  - label: The scratches
+    text: Every mark runs outward from the room side. The tool was used from inside
+      the study.
+  - label: The sill
+    text: Dry, and clean. It rained all night. Nobody climbed in over this.
+  thumbnail: {fileID: 2800000, guid: 9e17a166e1813fc4686565cb6a80a905, type: 3}
+  inspectionModel: {fileID: 919132149155446097, guid: 95e7462029427894e92a2322e150f3d3, type: 3}
+  inspectionRotation: {x: 0, y: 180, z: 0}

@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be8fc8b94436a7140a8c3c015a0a1e20, type: 3}
+  m_Name: Suspect_thomas
+  m_EditorClassIdentifier: Assembly-CSharp::ArtOfDeduction.SuspectData
+  id: thomas
+  displayName: Thomas Reed
+  role: caretaker
+  background: Has kept Blackwood House for twenty-six years. Knows every lock in
+    it.
+  introduction: 'You''ll be the detective. Reed, sir. I look after the house.
+
+
+    The
+    constable has it all written down, there on the table. The clock struck eleven,
+    Mr. Vale went home, and I locked up. By morning the window was broken and the
+    master was gone.'
+  returnGreeting: Found something, sir? I've touched nothing. The study is just as
+    it was.
+  statement: It was eleven when Mr. Vale left. I counted the strokes.
+  questions:
+  - prompt: Tell me about last night.
+    response: 'Quiet, sir. A photographer came at nine and was gone by a quarter
+      past. After that there was only Mr. Vale, in the study with the master.
+
+
+      Miss
+      Cross came down this afternoon, when she heard. She''s in the study now. Mr.
+      Vale is putting the archive in order.'
+    requiredEvidence: 
+    notebookLine: Vale and Elena Cross were the only visitors. Elena arrived today.
+    setsFlag: 
+  - prompt: May I see the archive?
+    response: 'The archive? It''s kept locked. The master has one key and Mr. Vale
+      the other. This is the master''s own, off his ring.
+
+
+      It''s the door
+      across from the study. Please bring it back to me, sir.'
+    requiredEvidence: letter
+    notebookLine: Reed gave you the archive key. The door is across the hall from
+      the study.
+    setsFlag: archive_key
+  - prompt: Who made the coffee?
+    response: 'I did, sir, but I didn''t take it in. Mr. Vale met me at the door
+      and took the tray. He said I should rest my knees.
+
+
+      Nine years he''s
+      worked here. That was the first time he noticed my knees.'
+    requiredEvidence: cup
+    notebookLine: Vale carried the coffee in himself and sent Reed away.
+    setsFlag: 
+  - prompt: Was the study window locked?
+    response: I locked it myself at nine, when the rain came on. In the morning it
+      was hanging open. The carpet under it was dry, though. I did think that was
+      odd.
+    requiredEvidence: latch
+    notebookLine: Reed locked the window at nine. The carpet beneath it was dry in
+      the morning.
+    setsFlag: 
+  contradictingEvidence: watch
+  contradictionResponse: 'Two minutes past ten? That''s his watch, sir. It was never
+    wrong. He set it by the station every morning.
+
+
+    There is one thing. I''d
+    got into bed and I heard the night mail go through. It comes by at twenty past
+    ten. I thought it must be running an hour late. It has never once run late.'
+  revelation: Reed was already in bed when the 10:20 night mail passed. The clock
+    had struck eleven before that.
+  neutralResponses:
+  - I don't see how that changes what I heard, sir. Eleven strokes.
+  - I couldn't tell you about that. I only know what the clock said.
+  afterContradiction: I keep thinking about that train, sir. I should have said so
+    at once.

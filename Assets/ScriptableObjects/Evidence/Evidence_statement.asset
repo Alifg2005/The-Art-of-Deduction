@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7aa6dfc3b138c8488b08ace38d5aab5, type: 3}
+  m_Name: Evidence_statement
+  m_EditorClassIdentifier: Assembly-CSharp::ArtOfDeduction.EvidenceData
+  id: statement
+  displayName: Witness statement
+  caseId: case_001
+  foundAt: Hall table
+  description: The constable's copy of what Thomas Reed told the police.
+  inspectionText: Reed heard the study clock strike eleven. He then saw Arthur Vale
+    call good night through the study door and leave by the front. The telegraph
+    office register has Vale signing in at a quarter past.
+  details:
+  - label: Reed's account
+    text: He counted eleven strokes. He heard Vale say good night. He does not say
+      he heard an answer.
+  - label: Constable's note
+    text: Fifteen minutes on foot, and Vale signed in at 11:15. It fits very neatly.
+  thumbnail: {fileID: 2800000, guid: 9032f9f501b728343a1722ce4023a464, type: 3}
+  inspectionModel: {fileID: 919132149155446097, guid: ebd9a29d8cf09164f83acaeec4989c59, type: 3}
+  inspectionRotation: {x: 90, y: 0, z: 180}
