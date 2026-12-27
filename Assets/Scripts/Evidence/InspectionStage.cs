@@ -43,6 +43,7 @@ namespace ArtOfDeduction
             model = Instantiate(e.inspectionModel, pivot);
             model.transform.localPosition = Vector3.zero;
             model.transform.localRotation = Quaternion.identity;
+            LocalizedPapers.Refresh(model);
             foreach (var c in model.GetComponentsInChildren<Collider>()) Destroy(c);
             foreach (var i in model.GetComponentsInChildren<Interactable>()) Destroy(i);
             var bounds = new Bounds();

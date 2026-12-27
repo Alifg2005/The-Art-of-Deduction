@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace ArtOfDeduction
 {
-    /// <summary>Small helpers so every screen is built the same way.</summary>
+    /// <summary>Small helpers so every screen is built the same way. Text and buttons are translated here.</summary>
     public static class UIBuild
     {
         public static VisualElement Box(string classes, VisualElement parent = null)
@@ -17,7 +17,7 @@ namespace ArtOfDeduction
 
         public static Label Text(string text, string classes, VisualElement parent = null)
         {
-            var l = new Label(text) { pickingMode = PickingMode.Ignore };
+            var l = new Label(Loc.T(text)) { pickingMode = PickingMode.Ignore };
             AddClasses(l, classes);
             parent?.Add(l);
             return l;
@@ -25,7 +25,7 @@ namespace ArtOfDeduction
 
         public static Button Button(string text, Action onClick, string classes = "btn", VisualElement parent = null, string name = null)
         {
-            var b = new Button { text = text, focusable = false, name = name };
+            var b = new Button { text = Loc.T(text), focusable = false, name = name };
             b.RemoveFromClassList("unity-button");
             b.RemoveFromClassList("unity-text-element");
             AddClasses(b, classes);

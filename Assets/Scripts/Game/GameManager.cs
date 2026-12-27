@@ -40,7 +40,9 @@ namespace ArtOfDeduction
             if (GameSession.State == null) GameSession.StartNew();
             worldEvidence = FindObjectsByType<EvidenceInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             RefreshWorld();
+            LocalizedPapers.RefreshScene();
             State.Changed += OnStateChanged;
+            Loc.Changed += LocalizedPapers.RefreshScene;
             var ui = UIManager.Instance;
             ui.Hud.SetFade(1f);
             ui.Hud.SetObjective(ObjectiveTracker.Current(database, State));
@@ -77,6 +79,7 @@ namespace ArtOfDeduction
         void OnDestroy()
         {
             if (GameSession.State != null) GameSession.State.Changed -= OnStateChanged;
+            Loc.Changed -= LocalizedPapers.RefreshScene;
             if (Instance == this) Instance = null;
         }
 

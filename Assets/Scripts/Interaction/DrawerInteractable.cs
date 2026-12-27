@@ -12,7 +12,7 @@ namespace ArtOfDeduction
 
         public bool IsOpen => open;
         public override bool Available => base.Available && !moving;
-        public override string Prompt => open ? "Close drawer" : "Open drawer";
+        public override string Prompt => Loc.T(open ? "Close drawer" : "Open drawer");
 
         void Awake() { closed = transform.localPosition; }
 

@@ -12,11 +12,11 @@ namespace ArtOfDeduction
             if (s.EvidenceCount == 0 && !s.HasStatement("thomas")) return "Speak to Thomas Reed, then look around the hall";
             if (!s.HasEvidence("statement")) return "Read the witness statement on the hall table";
             int study = Count(s, StudyIds), archive = Count(s, ArchiveIds);
-            if (!s.HasEvidence("letter")) return "Search the study: hearth, desk, floor and window (" + study + " of 4)";
+            if (!s.HasEvidence("letter")) return Loc.F("Search the study: hearth, desk, floor and window ({0} of 4)", study);
             if (!s.HasFlag(GameState.FlagArchiveKey)) return "The letter mentions an archive. Ask Thomas Reed for the key";
-            if (archive < 3) return "Search the archive across the hall (" + archive + " of 3)";
-            if (study < 4) return "Something in the study is still unrecorded (" + study + " of 4)";
-            if (s.DeductionCount < db.deductions.Length) return "Connect the evidence on the deduction board [B] (" + s.DeductionCount + " of " + db.deductions.Length + ")";
+            if (archive < 3) return Loc.F("Search the archive across the hall ({0} of 3)", archive);
+            if (study < 4) return Loc.F("Something in the study is still unrecorded ({0} of 4)", study);
+            if (s.DeductionCount < db.deductions.Length) return Loc.F("Connect the evidence on the deduction board [B] ({0} of {1})", s.DeductionCount, db.deductions.Length);
             return "Review the case";
         }
 

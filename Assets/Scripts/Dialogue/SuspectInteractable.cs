@@ -14,7 +14,7 @@ namespace ArtOfDeduction
 
         public SuspectData Suspect => suspect;
         public Vector3 HeadPosition => transform.position + Vector3.up * headHeight;
-        public override string Prompt => "Talk to " + suspect.displayName;
+        public override string Prompt => Loc.F("Talk to {0}", Loc.T(suspect.displayName));
 
         void Awake()
         {

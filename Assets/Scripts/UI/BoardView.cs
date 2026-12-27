@@ -111,8 +111,8 @@ namespace ArtOfDeduction
         void SetFeedback(string title, string text, string style)
         {
             feedbackBox.style.display = title == null ? DisplayStyle.None : DisplayStyle.Flex;
-            feedbackTitle.text = title ?? "";
-            feedback.text = text ?? "";
+            feedbackTitle.text = Loc.T(title) ?? "";
+            feedback.text = Loc.T(text) ?? "";
             feedbackBox.RemoveFromClassList("feedback--good");
             feedbackBox.RemoveFromClassList("feedback--miss");
             if (style != null) feedbackBox.AddToClassList(style);
@@ -122,7 +122,7 @@ namespace ArtOfDeduction
         {
             var gm = GameManager.Instance;
             foreach (var kv in cards) kv.Value.EnableInClassList("note--selected", selected.Contains(kv.Key));
-            string Name(int i) => i < selected.Count ? gm.Database.FindEvidence(selected[i]).displayName : "...";
+            string Name(int i) => i < selected.Count ? Loc.T(gm.Database.FindEvidence(selected[i]).displayName) : "...";
             pair.text = Name(0) + "  +  " + Name(1);
             connect.SetEnabled(selected.Count == 2);
             list.Clear();
@@ -131,11 +131,12 @@ namespace ArtOfDeduction
                 bool done = gm.State.HasDeduction(d.id);
                 var item = UIBuild.Box(done ? "ded ded--done" : "ded", list);
                 UIBuild.Text(done ? d.title : d.question, "ded__title", item);
-                UIBuild.Text(done ? d.first.displayName + " + " + d.second.displayName : "Open question", "ded__text", item);
+                UIBuild.Text(done ? Loc.T(d.first.displayName) + " + " + Loc.T(d.second.displayName) : "Open question", "ded__text", item);
             }
             bool ready = FinalDeductionEvaluator.IsUnlocked(gm.Database, gm.State);
             conclude.SetEnabled(ready);
-            conclude.text = ready ? "Present your conclusion" : "Conclusion: " + gm.State.DeductionCount + " of " + gm.Database.deductions.Length + " deductions, " + Mathf.Min(gm.State.EvidenceCount, gm.Database.evidenceNeededForConclusion) + " of " + gm.Database.evidenceNeededForConclusion + " exhibits";
+            conclude.text = ready ? Loc.T("Present your conclusion") : Loc.F("Conclusion: {0} of {1} deductions, {2} of {3} exhibits", gm.State.DeductionCount, gm.Database.deductions.Length,
+                Mathf.Min(gm.State.EvidenceCount, gm.Database.evidenceNeededForConclusion), gm.Database.evidenceNeededForConclusion);
             threads.MarkDirtyRepaint();
         }
 

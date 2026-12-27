@@ -30,12 +30,21 @@ namespace ArtOfDeduction
         public InspectionView Inspection => inspection;
         public SuspectInteractable Speaker { get; private set; }
 
+        bool rebuild;
+
         void Awake()
         {
             Instance = this;
             Root = GetComponent<UIDocument>().rootVisualElement;
             Root.styleSheets.Add(styles);
             Root.AddToClassList("root");
+            Build();
+            Loc.Changed += OnLanguageChanged;
+        }
+
+        void Build()
+        {
+            Loc.Apply(Root);
             var layer = UIBuild.Box("layer", Root);
             layer.pickingMode = PickingMode.Ignore;
             Hud = new HudView(layer, this);
@@ -52,12 +61,33 @@ namespace ArtOfDeduction
             info = new InfoView(panels);
         }
 
-        void OnDestroy() { if (Instance == this) Instance = null; }
+        /// <summary>The click that changed the language is still travelling through the old screen, so rebuild one frame later.</summary>
+        void OnLanguageChanged() => rebuild = true;
+
+        /// <summary>Only the settings screen changes the language, so the game is always paused here.</summary>
+        void Rebuild()
+        {
+            rebuild = false;
+            Root.Clear();
+            Build();
+            var gm = GameManager.Instance;
+            Hud.SetFade(0f);
+            Hud.SetObjective(ObjectiveTracker.Current(gm.Database, gm.State));
+            pause.Show();
+            settings.Open();
+        }
+
+        void OnDestroy()
+        {
+            Loc.Changed -= OnLanguageChanged;
+            if (Instance == this) Instance = null;
+        }
 
         void Update()
         {
             var gm = GameManager.Instance;
             if (gm == null) return;
+            if (rebuild) { Rebuild(); return; }
             var input = GameInput.Shared;
             switch (gm.Mode)
             {

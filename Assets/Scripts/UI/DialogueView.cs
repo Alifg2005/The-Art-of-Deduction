@@ -37,19 +37,19 @@ namespace ArtOfDeduction
             suspect = s;
             neutralIndex = 0;
             var st = GameManager.Instance.State;
-            name.text = s.displayName;
-            role.text = s.role;
+            name.text = Loc.T(s.displayName);
+            role.text = Loc.T(s.role);
             bool first = st.AddStatement(s.id);
             Say(first ? s.introduction : st.HasContradiction(s.id) ? s.afterContradiction : s.returnGreeting);
-            statement.text = "Statement: \u201C" + s.statement + "\u201D";
-            SetNote(first ? "Statement noted. If you find evidence against it, confront " + s.displayName + "." : null);
+            statement.text = Loc.F("Statement: \u201C{0}\u201D", Loc.T(s.statement));
+            SetNote(first ? Loc.F("Statement noted. If you find evidence against it, confront {0}.", Loc.T(s.displayName)) : null);
             ShowQuestions();
             Show();
         }
 
         void Say(string text)
         {
-            body.text = text;
+            body.text = Loc.T(text);
             bodyScroll.scrollOffset = Vector2.zero;
             body.RemoveFromClassList("dialogue__body--in");
             body.schedule.Execute(() => body.AddToClassList("dialogue__body--in")).ExecuteLater(20);
@@ -58,7 +58,7 @@ namespace ArtOfDeduction
         void SetNote(string text)
         {
             noteBox.style.display = string.IsNullOrEmpty(text) ? DisplayStyle.None : DisplayStyle.Flex;
-            note.text = text ?? "";
+            note.text = Loc.T(text) ?? "";
         }
 
         void ShowQuestions()
@@ -90,7 +90,7 @@ namespace ArtOfDeduction
             Say(q.response);
             bool fresh = st.AddAsked(GameState.QuestionKey(suspect, index));
             if (!string.IsNullOrEmpty(q.setsFlag) && st.SetFlag(q.setsFlag)) SetNote(q.notebookLine);
-            else SetNote(fresh && !string.IsNullOrEmpty(q.notebookLine) ? "Noted: " + q.notebookLine : null);
+            else SetNote(fresh && !string.IsNullOrEmpty(q.notebookLine) ? Loc.F("Noted: {0}", Loc.T(q.notebookLine)) : null);
             ShowQuestions();
         }
 
@@ -118,7 +118,7 @@ namespace ArtOfDeduction
                 AudioManager.Play(Sfx.Contradiction);
                 Say(suspect.contradictionResponse);
                 gm.State.AddContradiction(suspect.id);
-                SetNote("Contradiction exposed. " + suspect.revelation);
+                SetNote(Loc.F("Contradiction exposed. {0}", Loc.T(suspect.revelation)));
                 ShowQuestions();
                 return;
             }

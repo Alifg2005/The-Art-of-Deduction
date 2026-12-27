@@ -8,7 +8,7 @@ namespace ArtOfDeduction
     /// <summary>Settings, shared by the main menu and the pause menu.</summary>
     public class SettingsView : UIPanel
     {
-        readonly Label volumeValue, sensitivityValue, resolutionValue, qualityValue, windowValue;
+        readonly Label volumeValue, sensitivityValue, resolutionValue, qualityValue, windowValue, languageValue;
         readonly Slider volume, sensitivity;
         List<Vector2Int> sizes;
         int sizeIndex;
@@ -18,6 +18,7 @@ namespace ArtOfDeduction
         {
             var frame = UIBuild.Box("settings__frame", Root);
             UIBuild.Text("Settings", "head-title head-title--big", frame);
+            languageValue = StepRow(frame, "Language", "language", d => Loc.Toggle());
             volume = SliderRow(frame, "Master volume", 0f, 1f, out volumeValue, v => { GameSettings.MasterVolume = v; });
             sensitivity = SliderRow(frame, "Mouse sensitivity", 0.2f, 3f, out sensitivityValue, v => { GameSettings.MouseSensitivity = v; });
             qualityValue = StepRow(frame, "Graphics quality", "quality", d => { GameSettings.Quality = Mathf.Clamp(GameSettings.Quality + d, 0, QualitySettings.names.Length - 1); });
@@ -33,6 +34,7 @@ namespace ArtOfDeduction
             UIBuild.Text(label, "setting__label", row);
             var s = new Slider(min, max) { focusable = false };
             s.AddToClassList("setting__slider");
+            s.inverted = Loc.IsArabic;
             row.Add(s);
             value = UIBuild.Text("", "setting__value", row);
             s.RegisterValueChangedCallback(e => { apply(e.newValue); Refresh(); });
@@ -65,9 +67,10 @@ namespace ArtOfDeduction
         {
             volumeValue.text = Mathf.RoundToInt(GameSettings.MasterVolume * 100f) + "%";
             sensitivityValue.text = GameSettings.MouseSensitivity.ToString("0.0");
-            qualityValue.text = QualitySettings.names[GameSettings.Quality];
-            resolutionValue.text = sizes[sizeIndex].x + " x " + sizes[sizeIndex].y;
-            windowValue.text = fullscreen ? "Full screen" : "Window";
+            qualityValue.text = Loc.T(QualitySettings.names[GameSettings.Quality]);
+            languageValue.text = Loc.IsArabic ? "\u0627\u0644\u0639\u0631\u0628\u064A\u0629" : "English";
+            resolutionValue.text = Loc.Ltr(sizes[sizeIndex].x + " x " + sizes[sizeIndex].y);
+            windowValue.text = Loc.T(fullscreen ? "Full screen" : "Window");
         }
     }
 }

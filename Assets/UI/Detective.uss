@@ -212,3 +212,105 @@
 .unity-scroller--vertical > .unity-slider { margin: 0; width: 10px; }
 .unity-scroller--vertical .unity-base-slider__tracker { width: 6px; height: auto; margin: 0; background-color: rgba(120, 100, 70, 0.18); }
 .unity-scroller--vertical .unity-base-slider__dragger { width: 6px; border-radius: 3px; margin: 0; background-color: rgba(150, 120, 74, 0.8); left: 0; }
+
+/* ===== Arabic =====
+   Used only while the root element has the class lang-ar. Every rule mirrors the English rule of the same name.
+   The advanced text generator joins Arabic letters and orders right-to-left lines. English keeps the standard one. */
+.lang-ar { -unity-font-definition: url("Fonts/Amiri-Regular.ttf"); -unity-text-generator: advanced; -unity-text-align: upper-right; font-size: 25px; }
+.arabic-word { -unity-font-definition: url("Fonts/Amiri-Regular.ttf"); -unity-text-generator: advanced; }
+.lang-ar .unity-scroll-view__content-and-vertical-scroll-container { flex-direction: row-reverse; }
+.lang-ar .row { flex-direction: row-reverse; }
+.lang-ar .btn { font-size: 25px; }
+.lang-ar .ink-title { -unity-font-definition: url("Fonts/Amiri-Bold.ttf"); font-size: 45px; }
+.lang-ar .ink-title--big { font-size: 61px; }
+.lang-ar .ink-lead { -unity-font-definition: url("Fonts/Amiri-Regular.ttf"); font-size: 29px; }
+.lang-ar .ink-body { font-size: 26px; }
+.lang-ar .ink-body--big { font-size: 29px; }
+.lang-ar .ink-small { font-size: 22px; }
+.lang-ar .ink-note { font-size: 26px; }
+.lang-ar .ink-quote { -unity-font-definition: url("Fonts/Amiri-Regular.ttf"); font-size: 28px; }
+.lang-ar .head-title { -unity-font-definition: url("Fonts/Amiri-Bold.ttf"); font-size: 42px; }
+.lang-ar .head-title--big { font-size: 57px; }
+.lang-ar .side-text { font-size: 25px; }
+.lang-ar .foot-text { font-size: 24px; }
+.lang-ar .prompt { flex-direction: row-reverse; }
+.lang-ar .prompt__key { font-size: 25px; -unity-font-definition: url("Fonts/Amiri-Bold.ttf"); margin-left: 12px; margin-right: 0; }
+.lang-ar .prompt__text { font-size: 29px; }
+.lang-ar .objective { right: 44px; left: auto; }
+.lang-ar .objective__label { font-size: 21px; }
+.lang-ar .objective__text { font-size: 28px; }
+.lang-ar .keys { left: 40px; right: auto; flex-direction: row-reverse; }
+.lang-ar .keys__item { font-size: 22px; margin-right: 30px; margin-left: 0; }
+.lang-ar .thought__text { font-size: 31px; }
+.lang-ar .toast { left: 44px; right: auto; translate: -30px 0; }
+.lang-ar .toast__title { font-size: 22px; }
+.lang-ar .toast__text { font-size: 29px; }
+.lang-ar .caption { font-size: 36px; }
+.lang-ar .card { font-size: 45px; -unity-font-definition: url("Fonts/Amiri-Bold.ttf"); }
+.lang-ar .skip { left: 48px; right: auto; font-size: 23px; }
+.lang-ar .inspection__frame { flex-direction: row-reverse; }
+.lang-ar .inspection__viewport { margin-left: 16px; margin-right: 0; }
+.lang-ar .inspection__hint { font-size: 22px; }
+.lang-ar .inspection__details { flex-direction: row-reverse; }
+.lang-ar .detail { font-size: 24px; margin: 0 0 10px 10px; }
+.lang-ar .notebook__head { flex-direction: row-reverse; }
+.lang-ar .tab { font-size: 26px; margin: 0 6px 0 0; }
+.lang-ar .notebook__pages { flex-direction: row-reverse; }
+.lang-ar .notebook__page { margin-left: 4px; margin-right: 0; border-top-left-radius: 0; border-top-right-radius: 3px; }
+.lang-ar .notebook__foot { flex-direction: row-reverse; }
+.lang-ar .entry { flex-direction: row-reverse; }
+.lang-ar .entry__thumb { margin-left: 18px; margin-right: 0; }
+.lang-ar .entry__col { align-items: flex-end; }
+.lang-ar .entry__name { font-size: 29px; -unity-font-definition: url("Fonts/Amiri-Bold.ttf"); }
+.lang-ar .board__frame { flex-direction: row-reverse; }
+.lang-ar .board__cork { flex-direction: row-reverse; margin-left: 18px; margin-right: 0; }
+.lang-ar .note__name { font-size: 29px; }
+.lang-ar .note__missing { font-size: 25px; }
+.lang-ar .board__pair { font-size: 26px; }
+.lang-ar .feedback__title { font-size: 31px; -unity-font-definition: url("Fonts/Amiri-Bold.ttf"); }
+.lang-ar .feedback__text { font-size: 24px; }
+.lang-ar .ded__title { font-size: 26px; }
+.lang-ar .ded__text { font-size: 22px; }
+.lang-ar .dialogue__frame { flex-direction: row-reverse; }
+.lang-ar .dialogue__left { margin-left: 14px; margin-right: 0; }
+.lang-ar .dialogue__head { flex-direction: row-reverse; }
+.lang-ar .dialogue__name { font-size: 40px; -unity-font-definition: url("Fonts/Amiri-Bold.ttf"); margin-left: 16px; margin-right: 0; }
+.lang-ar .dialogue__role { font-size: 24px; }
+.lang-ar .dialogue__body { font-size: 30px; }
+.lang-ar .dialogue__note-text { font-size: 24px; }
+.lang-ar .dialogue__statement { font-size: 23px; -unity-font-definition: url("Fonts/Amiri-Regular.ttf"); }
+.lang-ar .option { font-size: 26px; -unity-text-align: middle-right; }
+.lang-ar .option--locked { font-size: 23px; -unity-font-definition: url("Fonts/Amiri-Regular.ttf"); }
+.lang-ar .option--exhibit { flex-direction: row-reverse; }
+.lang-ar .option__thumb { margin-left: 16px; margin-right: 0; }
+.lang-ar .option__label { font-size: 26px; }
+.lang-ar .options__title { font-size: 26px; }
+.lang-ar .final__cols { flex-direction: row-reverse; }
+.lang-ar .final__col { margin-left: 26px; margin-right: 0; }
+.lang-ar .final__title { font-size: 32px; -unity-font-definition: url("Fonts/Amiri-Bold.ttf"); }
+.lang-ar .choice { font-size: 26px; -unity-text-align: middle-right; }
+.lang-ar .proof__question { font-size: 26px; }
+.lang-ar .proof__grid { flex-direction: row-reverse; }
+.lang-ar .proof__chosen { font-size: 23px; }
+.lang-ar .exhibit { margin: 0 0 4px 4px; }
+.lang-ar .ending__score { font-size: 24px; }
+.lang-ar .menu-shade { right: 0; left: auto; scale: -1 1; }
+.lang-ar .menu-head { right: 120px; left: auto; }
+.lang-ar .menu-col { right: 120px; left: auto; align-items: flex-end; }
+.lang-ar .game-title { -unity-font-definition: url("Fonts/Amiri-Bold.ttf"); font-size: 89px; }
+.lang-ar .game-subtitle { -unity-font-definition: url("Fonts/Amiri-Bold.ttf"); font-size: 38px; }
+.lang-ar .menu-btn { font-size: 36px; -unity-text-align: middle-right; padding: 9px 0 11px 18px; }
+.lang-ar .menu-btn:hover { padding-right: 14px; padding-left: 18px; }
+.lang-ar .setting { flex-direction: row-reverse; }
+.lang-ar .setting__label { font-size: 29px; }
+.lang-ar .setting__value { font-size: 26px; -unity-text-align: middle-left; }
+.lang-ar .stepper { flex-direction: row-reverse; }
+.lang-ar .stepper__btn { font-size: 28px; }
+.lang-ar .stepper__value { font-size: 28px; }
+.lang-ar .info__row { flex-direction: row-reverse; }
+.lang-ar .info__key { font-size: 28px; -unity-font-definition: url("Fonts/Amiri-Bold.ttf"); }
+.lang-ar .info__text { font-size: 28px; }
+.lang-ar .info__heading { font-size: 32px; -unity-font-definition: url("Fonts/Amiri-Bold.ttf"); }
+.lang-ar .info__line { font-size: 28px; }
+.lang-ar .info__line { font-size: 27px; margin-bottom: 5px; }
+.lang-ar .info__heading { margin-top: 14px; }

@@ -27,7 +27,7 @@ namespace ArtOfDeduction
         bool Locked => !string.IsNullOrEmpty(requiredFlag) && !(GameSession.State != null && GameSession.State.HasFlag(requiredFlag));
 
         public override bool Available => base.Available && !moving;
-        public override string Prompt => Locked ? "Try the " + roomName + " door" : (open ? "Close" : "Open") + " the " + roomName + " door";
+        public override string Prompt => Loc.T((Locked ? "Try" : open ? "Close" : "Open") + " the " + roomName + " door");
 
         public override void Interact()
         {

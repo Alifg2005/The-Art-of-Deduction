@@ -69,19 +69,20 @@ namespace ArtOfDeduction
             if (on) promptText.text = text;
         }
 
-        public void SetObjective(string text) { objective.text = text; }
+        public void SetObjective(string text) { objective.text = Loc.T(text); }
 
         public void ShowThought(string text)
         {
             if (string.IsNullOrEmpty(text)) return;
+            text = Loc.T(text);
             thoughtText.text = text;
             Restart(ref thoughtRoutine, HoldClass(thought, "thought--on", Mathf.Clamp(text.Length * 0.055f, 3f, 9f)));
         }
 
         public void Toast(string title, string text, float seconds = 4.2f)
         {
-            toastTitle.text = title;
-            toastText.text = text;
+            toastTitle.text = Loc.T(title);
+            toastText.text = Loc.T(text);
             Restart(ref toastRoutine, HoldClass(toast, "toast--on", seconds));
         }
 
@@ -118,7 +119,7 @@ namespace ArtOfDeduction
 
         static void SetOptional(Label l, string text)
         {
-            l.text = text ?? "";
+            l.text = Loc.T(text) ?? "";
             l.style.display = string.IsNullOrEmpty(text) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 

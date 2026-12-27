@@ -15,7 +15,7 @@ namespace ArtOfDeduction
         public override bool Available => base.Available && (insideDrawer == null || insideDrawer.IsOpen);
 
         public override string Prompt =>
-            GameSession.State != null && GameSession.State.HasEvidence(evidence.id) ? prompt + "  (recorded)" : prompt;
+            GameSession.State != null && GameSession.State.HasEvidence(evidence.id) ? Loc.T(prompt) + "  " + Loc.T("(recorded)") : Loc.T(prompt);
 
         public override void Interact()
         {

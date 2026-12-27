@@ -45,7 +45,7 @@ namespace ArtOfDeduction
             left.Clear();
             right.Clear();
             var gm = GameManager.Instance;
-            counter.text = gm.State.EvidenceCount + " of " + gm.Database.evidence.Length + " pieces of evidence recorded";
+            counter.text = Loc.F("{0} of {1} pieces of evidence recorded", gm.State.EvidenceCount, gm.Database.evidence.Length);
             if (tab == 0) FillEvidence(gm);
             else if (tab == 1) FillTestimony(gm);
             else FillConclusions(gm);
@@ -73,11 +73,11 @@ namespace ArtOfDeduction
         void FillDetail(EvidenceData e)
         {
             right.Clear();
-            UIBuild.Text("Found: " + e.foundAt, "ink-small", right);
+            UIBuild.Text(Loc.F("Found: {0}", Loc.T(e.foundAt)), "ink-small", right);
             UIBuild.Text(e.displayName, "ink-title", right);
             UIBuild.Text(e.description, "ink-lead", right);
             UIBuild.Text(e.inspectionText, "ink-body", right);
-            foreach (var d in e.details) UIBuild.Text("<b>" + d.label + ".</b> " + d.text, "ink-body", right);
+            foreach (var d in e.details) UIBuild.Text(Loc.F("<b>{0}.</b> {1}", Loc.T(d.label), Loc.T(d.text)), "ink-body", right);
             UIBuild.Button("Look at it again", () => ui.OpenInspection(e), "btn btn--ink", right, "notebook-inspect");
         }
 
@@ -91,12 +91,12 @@ namespace ArtOfDeduction
                 if (gm.State.HasStatement(s.id))
                 {
                     any = true;
-                    UIBuild.Text(s.displayName + ", " + s.role, "entry__name", left);
+                    UIBuild.Text(Loc.F("{0}, {1}", Loc.T(s.displayName), Loc.T(s.role)), "entry__name", left);
                     UIBuild.Text(s.background, "ink-small", left);
-                    UIBuild.Text("\u201C" + s.statement + "\u201D", "ink-quote", left);
+                    UIBuild.Text((Loc.IsArabic ? "\u00AB" : "\u201C") + Loc.T(s.statement) + (Loc.IsArabic ? "\u00BB" : "\u201D"), "ink-quote", left);
                     for (int i = 0; i < s.questions.Length; i++)
                         if (gm.State.HasAsked(GameState.QuestionKey(s, i)) && !string.IsNullOrEmpty(s.questions[i].notebookLine))
-                            UIBuild.Text("\u2022 " + s.questions[i].notebookLine, "ink-body", left);
+                            UIBuild.Text("\u2022 " + Loc.T(s.questions[i].notebookLine), "ink-body", left);
                 }
                 if (gm.State.HasContradiction(s.id))
                 {
@@ -119,10 +119,10 @@ namespace ArtOfDeduction
                 if (gm.State.HasDeduction(d.id))
                 {
                     UIBuild.Text(d.title, "entry__name", left);
-                    UIBuild.Text(d.first.displayName + " + " + d.second.displayName, "ink-small", left);
+                    UIBuild.Text(Loc.T(d.first.displayName) + " + " + Loc.T(d.second.displayName), "ink-small", left);
                     UIBuild.Text(d.explanation, "ink-body", left);
                 }
-                else { open++; UIBuild.Text("\u2022 " + d.question, "ink-body", right); }
+                else { open++; UIBuild.Text("\u2022 " + Loc.T(d.question), "ink-body", right); }
             }
             if (gm.State.DeductionCount == 0) UIBuild.Text("None yet. Connect evidence on the deduction board.", "ink-body", left);
             if (open == 0) UIBuild.Text("Nothing. Present your conclusion from the deduction board.", "ink-body", right);

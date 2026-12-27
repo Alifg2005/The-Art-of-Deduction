@@ -41,10 +41,10 @@ namespace ArtOfDeduction
         public void Open(EvidenceData e)
         {
             current = e;
-            found.text = "Case 001   |   Found: " + e.foundAt;
-            title.text = e.displayName;
-            description.text = e.description;
-            inspection.text = e.inspectionText;
+            found.text = Loc.F("Case 001   |   Found: {0}", Loc.T(e.foundAt));
+            title.text = Loc.T(e.displayName);
+            description.text = Loc.T(e.description);
+            inspection.text = Loc.T(e.inspectionText);
             detailText.text = "";
             detailText.style.display = DisplayStyle.None;
             details.Clear();
@@ -54,7 +54,7 @@ namespace ArtOfDeduction
                 Button b = null;
                 b = UIBuild.Button(d.label, () =>
                 {
-                    detailText.text = d.text;
+                    detailText.text = Loc.T(d.text);
                     detailText.style.display = DisplayStyle.Flex;
                     AudioManager.Play(Sfx.Paper, 0.6f);
                     foreach (var c in details.Children()) c.RemoveFromClassList("detail--on");
@@ -77,7 +77,7 @@ namespace ArtOfDeduction
         void RefreshCollect()
         {
             bool have = GameManager.Instance.State.HasEvidence(current.id);
-            collect.text = have ? "In your notebook" : "Add to notebook";
+            collect.text = Loc.T(have ? "In your notebook" : "Add to notebook");
             collect.SetEnabled(!have);
         }
 

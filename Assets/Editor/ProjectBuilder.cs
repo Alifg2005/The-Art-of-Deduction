@@ -58,7 +58,7 @@ namespace ArtOfDeduction.EditorTools
         {
             PlayerSettings.companyName = "Deduction Workshop";
             PlayerSettings.productName = "The Art of Deduction";
-            PlayerSettings.bundleVersion = "1.0.0";
+            PlayerSettings.bundleVersion = "1.1.0";
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.defaultScreenWidth = 1920;
             PlayerSettings.defaultScreenHeight = 1080;
@@ -194,6 +194,14 @@ namespace ArtOfDeduction.EditorTools
             EditorApplication.isPlaying = true;
         }
 
+        [MenuItem("Deduction/3b. Run Automated Playtest (Arabic)")]
+        public static void RunPlaytestArabic()
+        {
+            if (EditorApplication.isPlaying) return;
+            SessionState.SetBool("aod.playtest.arabic", true);
+            RunPlaytest();
+        }
+
         [MenuItem("Deduction/4. Build Windows")]
         public static void BuildWindows() => Build("Builds/Windows/The Art of Deduction.exe", BuildOptions.None);
 
@@ -211,7 +219,7 @@ namespace ArtOfDeduction.EditorTools
         static bool Build(string output, BuildOptions options)
         {
             AssetDatabase.SaveAssets();
-            PlayerSettings.bundleVersion = "1.0.0";
+            PlayerSettings.bundleVersion = "1.1.0";
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {

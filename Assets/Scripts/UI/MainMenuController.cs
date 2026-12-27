@@ -15,7 +15,7 @@ namespace ArtOfDeduction
         InfoView info;
         VisualElement confirm, fade;
         Vector3 origin;
-        bool leaving;
+        bool leaving, rebuild;
 
         public VisualElement Root { get; private set; }
 
@@ -29,6 +29,21 @@ namespace ArtOfDeduction
             Root = GetComponent<UIDocument>().rootVisualElement;
             Root.styleSheets.Add(styles);
             Root.AddToClassList("root");
+            Build();
+            LocalizedPapers.RefreshScene();
+            Loc.Changed += OnLanguageChanged;
+
+            fade = UIBuild.Box("fade fade--slow", Root);
+            fade.pickingMode = PickingMode.Ignore;
+            fade.schedule.Execute(() => fade.style.opacity = 0f).ExecuteLater(60);
+        }
+
+        void OnDestroy() => Loc.Changed -= OnLanguageChanged;
+        void OnLanguageChanged() => rebuild = true;
+
+        void Build()
+        {
+            Loc.Apply(Root);
             var shade = UIBuild.Box("menu-shade", Root);
             shade.pickingMode = PickingMode.Ignore;
             var col = UIBuild.Box("menu-col", Root);
@@ -42,6 +57,8 @@ namespace ArtOfDeduction
             UIBuild.Button("How to play", () => info.OpenControls(), "menu-btn", col, "menu-controls");
             UIBuild.Button("Credits", () => info.OpenCredits(), "menu-btn", col, "menu-credits");
             UIBuild.Button("Quit", Quit, "menu-btn", col, "menu-quit");
+            var other = UIBuild.Button(Loc.IsArabic ? "English" : "\u0627\u0644\u0639\u0631\u0628\u064A\u0629", Loc.Toggle, Loc.IsArabic ? "menu-btn menu-btn--language" : "menu-btn menu-btn--language arabic-word", col, "menu-language");
+            other.languageDirection = Loc.IsArabic ? LanguageDirection.LTR : LanguageDirection.RTL;
 
             confirm = UIBuild.Box("panel panel--open dim pause", Root);
             var box = UIBuild.Box("menu-box", confirm);
@@ -52,14 +69,11 @@ namespace ArtOfDeduction
             confirm.style.display = DisplayStyle.None;
             settings = new SettingsView(Root, () => settings.Hide());
             info = new InfoView(Root);
-
-            fade = UIBuild.Box("fade fade--slow", Root);
-            fade.pickingMode = PickingMode.Ignore;
-            fade.schedule.Execute(() => fade.style.opacity = 0f).ExecuteLater(60);
         }
 
         void Update()
         {
+            if (rebuild) Rebuild();
             if (GameInput.Shared.Pause)
             {
                 if (info.IsOpen) info.Hide();
@@ -69,6 +83,17 @@ namespace ArtOfDeduction
             if (menuCamera == null) return;
             float t = Time.time * 0.11f;
             menuCamera.position = origin + menuCamera.right * (Mathf.Sin(t) * drift.x) + Vector3.up * (Mathf.Sin(t * 1.7f) * drift.y);
+        }
+
+        void Rebuild()
+        {
+            rebuild = false;
+            bool inSettings = settings.IsOpen;
+            Root.Clear();
+            Build();
+            LocalizedPapers.RefreshScene();
+            Root.Add(fade);
+            if (inSettings) settings.Open();
         }
 
         void NewGame()

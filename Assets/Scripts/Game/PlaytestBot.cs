@@ -26,6 +26,9 @@ namespace ArtOfDeduction
         bool pressed;
         int failures, errors, shot, unfocused, clicks;
         string folder;
+        bool arabicRun;
+        GameLanguage languageBefore;
+        readonly List<string> layout = new List<string>();
         float worstFrame, frameSum;
         int frames;
 
@@ -47,7 +50,15 @@ namespace ArtOfDeduction
             SaveSystem.FileName = "playtest_save.json";
             SaveSystem.Delete();
             Application.runInBackground = true;
-            folder = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "PlaytestResults"));
+            var args = Environment.GetCommandLineArgs();
+            int at = Array.IndexOf(args, "-lang");
+            arabicRun = at >= 0 && at + 1 < args.Length && args[at + 1] == "ar";
+#if UNITY_EDITOR
+            if (UnityEditor.SessionState.GetBool("aod.playtest.arabic", false)) { arabicRun = true; UnityEditor.SessionState.SetBool("aod.playtest.arabic", false); }
+#endif
+            languageBefore = Loc.Language;
+            Loc.Language = arabicRun ? GameLanguage.Arabic : GameLanguage.English;
+            folder = Path.GetFullPath(Path.Combine(Application.dataPath, "..", arabicRun ? "PlaytestResults_Arabic" : "PlaytestResults"));
             Directory.CreateDirectory(folder);
             foreach (var f in Directory.GetFiles(folder)) File.Delete(f);
             Application.logMessageReceived += OnLog;
@@ -63,6 +74,7 @@ namespace ArtOfDeduction
         void OnDestroy()
         {
             Application.logMessageReceived -= OnLog;
+            Loc.Language = languageBefore;
             if (keyboard != null) InputSystem.RemoveDevice(keyboard);
             if (mouse != null) InputSystem.RemoveDevice(mouse);
             foreach (var d in InputSystem.devices) if (!d.enabled) InputSystem.EnableDevice(d);
@@ -202,8 +214,57 @@ namespace ArtOfDeduction
             yield return Wait(0.3f);
             yield return new WaitForEndOfFrame();
             string file = Path.Combine(folder, (++shot).ToString("00") + "_" + name + ".png");
+            CheckLayout(name);
             ScreenCapture.CaptureScreenshot(file);
             yield return null; yield return null;
+        }
+
+        /// <summary>Looks for text that is cut off or outside the screen. Text inside a scroll view may run on below.</summary>
+        void CheckLayout(string where)
+        {
+            var root = UIRoot();
+            if (root == null) return;
+            var screen = root.worldBound;
+            root.Query<TextElement>().ForEach(e =>
+            {
+                if (string.IsNullOrEmpty(e.text) || !Visible(e) || Opacity(e) < 0.5f) return;
+                var r = e.worldBound;
+                bool scrolls = e.GetFirstAncestorOfType<ScrollView>() != null;
+                bool outside = r.xMin < screen.xMin - 1f || r.xMax > screen.xMax + 1f || (!scrolls && (r.yMin < screen.yMin - 1f || r.yMax > screen.yMax + 1f));
+                bool wraps = e.resolvedStyle.whiteSpace == WhiteSpace.Normal;
+                var box = e.contentRect;
+                var need = e.MeasureTextSize(e.text, box.width, wraps ? VisualElement.MeasureMode.AtMost : VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined);
+                bool cut = need.x > box.width + 4f || need.y > box.height + 4f;
+                if (!outside && !cut) return;
+                string line = where + ": " + (outside ? "outside the screen" : "needs " + need.x.ToString("0") + "x" + need.y.ToString("0") + ", has " + box.width.ToString("0") + "x" + box.height.ToString("0")) + "  (" + string.Join(".", e.GetClasses()) + ")  " + e.text.Replace("\n", " ");
+                layout.Add(line);
+                Note("LAYOUT  " + line);
+            });
+        }
+
+        static float Opacity(VisualElement e)
+        {
+            float o = 1f;
+            for (var p = e; p != null; p = p.parent) o *= p.resolvedStyle.opacity;
+            return o;
+        }
+
+        static Label TextOf(string cls) => UIRoot()?.Q<Label>(null, cls);
+
+        /// <summary>Changes the language and back again, and checks that the screens follow.</summary>
+        IEnumerator SwitchLanguage(string where, string button, string cls)
+        {
+            string before = TextOf(cls)?.text;
+            bool wasArabic = Loc.IsArabic;
+            yield return Click(button);
+            yield return Wait(0.3f);
+            string after = TextOf(cls)?.text;
+            Check(where + ": the language changes", Loc.IsArabic != wasArabic && !string.IsNullOrEmpty(after) && after != before, before + " / " + after);
+            Check(where + ": the layout direction follows", UIRoot().ClassListContains("lang-ar") == Loc.IsArabic);
+            yield return Picture("language_" + (Loc.IsArabic ? "arabic" : "english"));
+            yield return Click(button);
+            yield return Wait(0.3f);
+            Check(where + ": the language changes back", Loc.IsArabic == wasArabic && TextOf(cls)?.text == before);
         }
 
         // ---- game helpers
@@ -229,6 +290,7 @@ namespace ArtOfDeduction
         /// <summary>Checks that a person could stand here, looks at the target and confirms the prompt.</summary>
         IEnumerator Approach(string what, Vector3 feet, Vector3 look, string promptStart)
         {
+            promptStart = promptStart == "Talk to" ? Loc.F("Talk to {0}", "").Trim() : Loc.T(promptStart);
             feet.y = 0.03f;
             bool blocked = Physics.CheckCapsule(feet + Vector3.up * 0.40f, feet + Vector3.up * 1.45f, 0.25f, ~0, QueryTriggerInteraction.Ignore);
             // Our own controller is a collider as well, so move it first and test against the world only.
@@ -282,7 +344,7 @@ namespace ArtOfDeduction
                 bool unlocked = string.IsNullOrEmpty(s.questions[i].requiredEvidence) || GM.State.HasEvidence(s.questions[i].requiredEvidence);
                 if (!unlocked) { Check(id + " question " + i + " stays locked without its evidence", Find("question-" + i) == null); continue; }
                 yield return Click("question-" + i);
-                Check(id + " answers question " + i, UIManager.Instance.Dialogue.BodyText == s.questions[i].response);
+                Check(id + " answers question " + i, UIManager.Instance.Dialogue.BodyText == Loc.T(s.questions[i].response));
             }
         }
 
@@ -291,9 +353,9 @@ namespace ArtOfDeduction
             var s = GM.Database.FindSuspect(id);
             yield return Click("dialogue-confront");
             yield return Click("confront-" + wrong);
-            Check(id + " stays neutral when shown '" + wrong + "'", Array.IndexOf(s.neutralResponses, UIManager.Instance.Dialogue.BodyText) >= 0 && !GM.State.HasContradiction(id));
+            Check(id + " stays neutral when shown '" + wrong + "'", Array.Exists(s.neutralResponses, n => Loc.T(n) == UIManager.Instance.Dialogue.BodyText) && !GM.State.HasContradiction(id));
             yield return Click("confront-" + s.contradictingEvidence);
-            Check(id + " breaks when shown '" + s.contradictingEvidence + "'", UIManager.Instance.Dialogue.BodyText == s.contradictionResponse && GM.State.HasContradiction(id));
+            Check(id + " breaks when shown '" + s.contradictingEvidence + "'", UIManager.Instance.Dialogue.BodyText == Loc.T(s.contradictionResponse) && GM.State.HasContradiction(id));
         }
 
         IEnumerator Connect(string a, string b, bool expect)
@@ -321,11 +383,12 @@ namespace ArtOfDeduction
         {
             Note("Automated playtest, " + DateTime.Now + ", " + (Application.isEditor ? "editor" : "player") + ", " + SystemInfo.graphicsDeviceName);
             yield return Wait(2f);
-            Note("Screen " + Screen.width + "x" + Screen.height);
+            Note("Screen " + Screen.width + "x" + Screen.height + ", language " + Loc.Language);
 
             // main menu
             yield return Picture("menu");
             Check("main menu has no Continue without a save", Find("menu-continue") == null && Find("menu-new") != null);
+            yield return SwitchLanguage("main menu", "menu-language", "game-title");
             yield return Click("menu-settings");
             yield return Picture("settings");
             int q = GameSettings.Quality;
@@ -389,7 +452,7 @@ namespace ArtOfDeduction
             Check("prompt hides when looking away", UIManager.Instance.Hud.PromptText == null);
             yield return Approach("archive door is locked", new Vector3(-1.2f, 0f, 6.15f), new Vector3(-2.5f, 1.2f, 6.15f), "Try the archive door");
             yield return Tap(Key.E);
-            Check("locked door gives a reason", UIManager.Instance.Hud.ThoughtText.StartsWith("Locked"));
+            Check("locked door gives a reason", UIManager.Instance.Hud.ThoughtText.StartsWith(Loc.IsArabic ? "\u0645\u0642\u0641\u0644" : "Locked"));
             yield return Collect("statement", new Vector3(-1.2f, 0f, 2.55f), "Read the witness statement");
             yield return Talk("thomas", new Vector3(0.5f, 0f, 2.3f));
             yield return Picture("talk_thomas");
@@ -459,6 +522,10 @@ namespace ArtOfDeduction
             yield return Wait(0.3f);
             Check("Esc pauses", GM.Mode == GameMode.Paused && Time.timeScale == 0f);
             yield return Picture("pause");
+            yield return Click("pause-settings");
+            yield return SwitchLanguage("paused game", "language-up", "objective__text");
+            Check("the game stays paused while the language changes", GM.Mode == GameMode.Paused && Time.timeScale == 0f);
+            yield return Click("settings-done");
             yield return Click("pause-menu");
             for (float t = 0; t < 12f && (SceneManager.GetActiveScene().name != GameSession.MenuScene || Find("menu-new") == null); t += Time.unscaledDeltaTime) yield return null;
             GameSession.State = null;
@@ -572,6 +639,12 @@ namespace ArtOfDeduction
             Check("ending returns to the main menu", SceneManager.GetActiveScene().name == GameSession.MenuScene);
             yield return Wait(1f);
 
+            Note("Text that does not fit: " + layout.Count);
+            if (arabicRun)
+            {
+                Check("all visible Arabic text fits", layout.Count == 0, layout.Count + " places");
+                Check("every line shown has an Arabic translation", Loc.Missing.Count == 0, string.Join(" | ", Loc.Missing));
+            }
             Check("no errors or exceptions were logged", errors == 0, errors + " logged");
             SaveSystem.Delete();
             Note("Clicks: " + clicks + ", of which " + unfocused + " were pressed directly because the window had no focus");
