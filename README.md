@@ -102,6 +102,7 @@ ProjectSettings/      Unity project settings
 
 ## Credits
 
+- **Project Creator:** ali.stacktrace
 - **Characters:** built on the [MakeHuman](https://github.com/makehumancommunity/makehuman) base mesh and targets, CC0 1.0
 - **Fonts:** IM Fell DW Pica and EB Garamond (SIL Open Font License 1.1), Special Elite and Homemade Apple (Apache License 2.0)
 - **Engine:** made with Unity

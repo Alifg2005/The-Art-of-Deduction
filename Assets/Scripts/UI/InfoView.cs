@@ -46,6 +46,7 @@ namespace ArtOfDeduction
             title.text = Loc.T("Credits");
             body.Clear();
             Line("The Art of Deduction\nCase 001: The Missing Hour");
+            Heading("Developer / Project Creator: ali.stacktrace");
             Heading("Made for this game");
             Line("Story, dialogue, code, rooms, furniture, textures, sound effects and music.");
             Line("Created with extensive use of generative AI: Claude by Anthropic.");
