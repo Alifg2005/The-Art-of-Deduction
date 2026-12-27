@@ -52,7 +52,7 @@ namespace ArtOfDeduction
             Heading("Characters");
             Line("Built on the MakeHuman base mesh and targets, released under CC0 1.0.");
             Heading("Typefaces");
-            Line("IM Fell DW Pica, EB Garamond and Amiri, SIL Open Font License 1.1. Special Elite and Homemade Apple, Apache License 2.0.");
+            Line("IM Fell DW Pica and EB Garamond, SIL Open Font License 1.1. Special Elite and Homemade Apple, Apache License 2.0.");
             Heading("Engine");
             Line("Made with Unity.");
             Line("The full licence texts are in the file Credits and Licences.txt, next to the game.");

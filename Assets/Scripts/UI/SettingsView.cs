@@ -18,12 +18,12 @@ namespace ArtOfDeduction
         {
             var frame = UIBuild.Box("settings__frame", Root);
             UIBuild.Text("Settings", "head-title head-title--big", frame);
-            languageValue = StepRow(frame, "Language", "language", d => Loc.Toggle());
             volume = SliderRow(frame, "Master volume", 0f, 1f, out volumeValue, v => { GameSettings.MasterVolume = v; });
             sensitivity = SliderRow(frame, "Mouse sensitivity", 0.2f, 3f, out sensitivityValue, v => { GameSettings.MouseSensitivity = v; });
             qualityValue = StepRow(frame, "Graphics quality", "quality", d => { GameSettings.Quality = Mathf.Clamp(GameSettings.Quality + d, 0, QualitySettings.names.Length - 1); });
             resolutionValue = StepRow(frame, "Resolution", "resolution", d => { sizeIndex = Mathf.Clamp(sizeIndex + d, 0, sizes.Count - 1); GameSettings.SetResolution(sizes[sizeIndex], fullscreen); });
             windowValue = StepRow(frame, "Display", "display", d => { fullscreen = !fullscreen; GameSettings.SetResolution(sizes[sizeIndex], fullscreen); });
+            languageValue = StepRow(frame, "Language", "language", d => Loc.Toggle());
             var row = UIBuild.Box("row row--end", frame);
             UIBuild.Button("Done", () => { PlayerPrefs.Save(); close(); }, "btn btn--seal", row, "settings-done");
         }

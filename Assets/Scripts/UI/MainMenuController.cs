@@ -57,8 +57,6 @@ namespace ArtOfDeduction
             UIBuild.Button("How to play", () => info.OpenControls(), "menu-btn", col, "menu-controls");
             UIBuild.Button("Credits", () => info.OpenCredits(), "menu-btn", col, "menu-credits");
             UIBuild.Button("Quit", Quit, "menu-btn", col, "menu-quit");
-            var other = UIBuild.Button(Loc.IsArabic ? "English" : "\u0627\u0644\u0639\u0631\u0628\u064A\u0629", Loc.Toggle, Loc.IsArabic ? "menu-btn menu-btn--language" : "menu-btn menu-btn--language arabic-word", col, "menu-language");
-            other.languageDirection = Loc.IsArabic ? LanguageDirection.LTR : LanguageDirection.RTL;
 
             confirm = UIBuild.Box("panel panel--open dim pause", Root);
             var box = UIBuild.Box("menu-box", confirm);

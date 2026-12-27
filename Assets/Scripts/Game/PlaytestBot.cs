@@ -261,6 +261,7 @@ namespace ArtOfDeduction
             string after = TextOf(cls)?.text;
             Check(where + ": the language changes", Loc.IsArabic != wasArabic && !string.IsNullOrEmpty(after) && after != before, before + " / " + after);
             Check(where + ": the layout direction follows", UIRoot().ClassListContains("lang-ar") == Loc.IsArabic);
+            Check(where + ": the choice is saved for the next start", PlayerPrefs.GetString("aod.language", "en") == (Loc.IsArabic ? "ar" : "en"));
             yield return Picture("language_" + (Loc.IsArabic ? "arabic" : "english"));
             yield return Click(button);
             yield return Wait(0.3f);
@@ -388,9 +389,9 @@ namespace ArtOfDeduction
             // main menu
             yield return Picture("menu");
             Check("main menu has no Continue without a save", Find("menu-continue") == null && Find("menu-new") != null);
-            yield return SwitchLanguage("main menu", "menu-language", "game-title");
             yield return Click("menu-settings");
             yield return Picture("settings");
+            yield return SwitchLanguage("settings in the main menu", "language-up", "game-title");
             int q = GameSettings.Quality;
             yield return Click("quality-down");
             Check("graphics quality changes", GameSettings.Quality == Mathf.Max(0, q - 1) && QualitySettings.GetQualityLevel() == GameSettings.Quality);
