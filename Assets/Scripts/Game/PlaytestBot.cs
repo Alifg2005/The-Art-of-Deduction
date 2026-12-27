@@ -270,6 +270,72 @@ namespace ArtOfDeduction
             Check(where + ": progress and save file are untouched by the language", SavedText() == saved && Progress() == progress, saved.Length == 0 ? "no save file yet" : saved.Length + " characters in the save");
         }
 
+        /// <summary>A save written by the released version 1.0.0, copied from its folder without changes.</summary>
+        const string ReleaseSave = @"{
+    ""version"": 1,
+    ""caseId"": ""case_001"",
+    ""evidence"": [
+        ""statement""
+    ],
+    ""deductions"": [],
+    ""contradictions"": [],
+    ""statements"": [],
+    ""askedQuestions"": [],
+    ""flags"": [
+        ""intro_seen""
+    ],
+    ""hasPosition"": true,
+    ""position"": {
+        ""x"": -1.401749610900879,
+        ""y"": 0.009999899193644524,
+        ""z"": 1.182633638381958
+    },
+    ""yaw"": -24.225000381469728,
+    ""playSeconds"": 66.7389144897461,
+    ""ending"": """"
+}";
+
+        IEnumerator BackToMenu()
+        {
+            for (float t = 0; t < 12f && (SceneManager.GetActiveScene().name != GameSession.MenuScene || Find("menu-new") == null); t += Time.unscaledDeltaTime) yield return null;
+            GameSession.State = null;
+            yield return Wait(1f);
+        }
+
+        /// <summary>Continues a 1.0.0 save, changes the language in it, saves, and continues it again.</summary>
+        IEnumerator OldSave()
+        {
+            File.WriteAllText(SaveSystem.FilePath, ReleaseSave);
+            SceneManager.LoadScene(GameSession.MenuScene);
+            yield return Wait(0.5f);
+            yield return BackToMenu();
+            for (int round = 1; round <= 2; round++)
+            {
+                yield return Click("menu-continue");
+                for (float t = 0; t < 15f && GM == null; t += Time.unscaledDeltaTime) yield return null;
+                yield return WaitMode(GameMode.Explore, 6f);
+                var d = GM.State.Data;
+                Check("1.0.0 save, load " + round + ": progress is kept", d.evidence.Count == 1 && d.evidence[0] == "statement" && d.flags.Count == 1 && d.flags[0] == "intro_seen" && d.playSeconds > 66f && d.playSeconds < 90f, Progress());
+                Check("1.0.0 save, load " + round + ": the player stands where the save left off", Vector2.Distance(new Vector2(GM.Player.transform.position.x, GM.Player.transform.position.z), new Vector2(-1.4017f, 1.1826f)) < 0.3f, GM.Player.transform.position.ToString());
+                yield return Tap(Key.Escape);
+                yield return Wait(0.3f);
+                if (round == 1)
+                {
+                    yield return Click("pause-settings");
+                    yield return SwitchLanguage("1.0.0 save", "language-up", "objective__text");
+                    yield return Click("settings-done");
+                }
+                yield return Click("pause-menu");
+                yield return Wait(0.3f);
+                yield return BackToMenu();
+            }
+            SaveSystem.Delete();
+            SceneManager.LoadScene(GameSession.MenuScene);
+            yield return Wait(0.5f);
+            yield return BackToMenu();
+            Check("the menu has no Continue once the save is gone", Find("menu-continue") == null);
+        }
+
         static string SavedText() => File.Exists(SaveSystem.FilePath) ? File.ReadAllText(SaveSystem.FilePath) : "";
 
         /// <summary>Everything the save would hold, apart from the running clock.</summary>
@@ -418,6 +484,7 @@ namespace ArtOfDeduction
             yield return Tap(Key.Escape);
             yield return Wait(0.4f);
             Check("Esc closes the credits", Find("info-done") == null);
+            yield return OldSave();
             yield return Click("menu-new");
             for (float t = 0; t < 15f && GM == null; t += Time.unscaledDeltaTime) yield return null;
             Check("New investigation loads the mansion", GM != null);

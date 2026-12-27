@@ -313,3 +313,5 @@
 .lang-ar .info__line { font-size: 28px; }
 .lang-ar .info__line { font-size: 27px; margin-bottom: 5px; }
 .lang-ar .info__heading { margin-top: 14px; }
+.lang-ar .board__side > .btn, .lang-ar .board__side > .row, .lang-ar .board__side > .feedback, .lang-ar .board__side > .unity-label { flex-shrink: 0; }
+.lang-ar .board__list { flex-basis: 0; min-height: 0; }

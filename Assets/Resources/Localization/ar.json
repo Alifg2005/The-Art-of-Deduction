@@ -110,7 +110,7 @@
   {"en": "The case stays open", "ar": "القضية ما زالت مفتوحة"},
   {"en": "The inspector hears you out, then closes his notebook. Your account does not hold together, and he will not make an arrest on it. Edward Blackwood is still missing.", "ar": "يصغي إليك المفتش حتى النهاية، ثم يطوي دفتره. روايتك لا تتماسك، ولن يعتقل أحدًا بناءً عليها. وما زال إدوارد بلاكوود مفقودًا."},
   {"en": "<b>Where it failed</b>", "ar": "<b>مواضع الخلل</b>"},
-  {"en": "Evidence {0} of {1}     Deductions {2} of {3}     Contradictions {4} of {5}     Time {6} min", "ar": "الأدلة {0} من {1}     الاستنتاجات {2} من {3}     التناقضات {4} من {5}     الوقت {6} د"},
+  {"en": "Evidence {0} of {1}     Deductions {2} of {3}     Contradictions {4} of {5}     Time {6} min", "ar": "الأدلة {0} من {1}  |  الاستنتاجات {2} من {3}  |  التناقضات {4} من {5}  |  الوقت {6} د"},
   {"en": "Look again", "ar": "أعد النظر في القضية"},
   {"en": "Main menu", "ar": "القائمة الرئيسية"},
   {"en": "Mouse", "ar": "الفأرة"},
